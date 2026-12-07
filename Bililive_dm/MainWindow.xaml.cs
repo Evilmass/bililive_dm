@@ -126,8 +126,7 @@ namespace Bililive_dm
 
             try
             {
-                var path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-                path = Path.Combine(path, "弹幕姬");
+                var path = App.GetDataDirectory();
                 Directory.CreateDirectory(path);
                 File.Create(Path.Combine(path, "lastrun.txt")).Close();
             }
@@ -173,6 +172,10 @@ namespace Bililive_dm
             {
                 Title += Properties.Resources.MainWindow_MainWindow____版本号__ +
                          ApplicationDeployment.CurrentDeployment.CurrentVersion;
+            }
+            else if (App.IsPortableMode)
+            {
+                Title += " [便携版]";
             }
             else
             {
@@ -320,8 +323,7 @@ namespace Bililive_dm
 
             try
             {
-                var path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-                path = Path.Combine(path, "弹幕姬");
+                var path = App.GetDataDirectory();
                 Directory.CreateDirectory(path);
                 var settingsreader = new XmlSerializer(typeof(StoreModel));
                 using (var reader = new StreamReader(Path.Combine(path, "settings.xml")))
@@ -1186,10 +1188,7 @@ namespace Bililive_dm
                 if (!_savelogEnabled) return;
                 try
                 {
-                    var path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-
-
-                    path = Path.Combine(path, "弹幕姬");
+                    var path = App.GetDataDirectory();
                     Directory.CreateDirectory(path);
                     using (
                         var outfile =
@@ -1520,10 +1519,7 @@ namespace Bililive_dm
             var path = "";
             try
             {
-                path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-
-
-                path = Path.Combine(path, "弹幕姬", "Plugins");
+                path = Path.Combine(App.GetDataDirectory(), "Plugins");
                 Directory.CreateDirectory(path);
             }
             catch (Exception)
@@ -1531,7 +1527,7 @@ namespace Bililive_dm
                 return;
             }
 
-            var files = Directory.GetFiles(path);
+            var files = Directory.GetFiles(path, "*.dll");
             var sw = new Stopwatch(); //new OverWatch(); （雾
             foreach (var file in files)
             {
@@ -1605,8 +1601,7 @@ namespace Bililive_dm
 
         private void OpenPluginFolder_OnClick(object sender, RoutedEventArgs e)
         {
-            var path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-            path = Path.Combine(path, "弹幕姬", "Plugins");
+            var path = Path.Combine(App.GetDataDirectory(), "Plugins");
             if (Directory.Exists(path))
                 Process.Start(path);
             else

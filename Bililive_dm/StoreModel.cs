@@ -305,8 +305,7 @@ namespace Bililive_dm
         {
             try
             {
-                var path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-                path = Path.Combine(path, "弹幕姬");
+                var path = App.GetDataDirectory();
                 Directory.CreateDirectory(path);
                 var settingsreader = new XmlSerializer(typeof(StoreModel));
                 using (var wri = new StreamWriter(Path.Combine(path, "settings.xml"), false))

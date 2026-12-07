@@ -18,6 +18,18 @@ namespace Bililive_dm
     {
         public static readonly ObservableCollection<DMPlugin> Plugins = new ObservableCollection<DMPlugin>();
 
+        public static bool IsPortableMode =>
+            Directory.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Plugins"));
+
+        public static string GetDataDirectory()
+        {
+            if (IsPortableMode)
+                return AppDomain.CurrentDomain.BaseDirectory;
+            return Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                "弹幕姬");
+        }
+
         public App()
         {
             AddArchSpecificDirectory();
